@@ -23,6 +23,16 @@ The widget goes to the right side of the bar. To move it:
 omarchy bar put kayra.autostart --section right
 ```
 
+## Remove
+
+```bash
+omarchy plugin remove kayra.autostart
+```
+
+Removing the plugin leaves your startup settings as they are. An entry you
+switched off stays off. To undo that, switch it back on before you remove the
+plugin, or delete its file in `~/.config/autostart/`.
+
 ## Use
 
 - Click the rocket icon in the bar to open the panel. The search field has the
@@ -50,10 +60,11 @@ template, are not listed.
 Every file is written atomically. The plugin never touches `/usr/share/omarchy`
 or system files.
 
-## Requirements
+## Requirements and dependencies
 
 - Omarchy with the Quickshell-based `omarchy-shell`
-- `python3`, used only from the standard library
+- `python3`, standard library only. There are no other dependencies, and the
+  plugin makes no network requests.
 
 ## Languages
 
