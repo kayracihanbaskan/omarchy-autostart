@@ -1,0 +1,11 @@
+{
+  "tooltip": "Başlangıç uygulamaları",
+  "title": "Başlangıç uygulamaları",
+  "search": "Ara…",
+  "empty": "Başlangıç uygulaması yok",
+  "noMatch": "“%1” ile eşleşen yok",
+  "hyprland": "Hyprland",
+  "hint": "Bir sonraki girişte geçerli · ↑↓ gez · Enter aç/kapa",
+  "failed": "%1 değiştirilemedi",
+  "count": { "other": "%2 uygulamadan %1 açık" }
+}

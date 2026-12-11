@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "kayra.autostart",
+  "name": "Autostart",
+  "version": "1.0.0",
+  "author": "kayra",
+  "license": "MIT",
+  "description": "Search and switch startup applications on or off: XDG autostart entries and Hyprland autostart.lua lines.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Panel.qml" },
+  "barWidget": {
+    "displayName": "Autostart",
+    "description": "Search and switch startup applications on or off",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

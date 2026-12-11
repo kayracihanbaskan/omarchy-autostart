@@ -1,0 +1,11 @@
+{
+  "tooltip": "Startup applications",
+  "title": "Startup applications",
+  "search": "Search…",
+  "empty": "No startup applications",
+  "noMatch": "Nothing matches “%1”",
+  "hyprland": "Hyprland",
+  "hint": "Takes effect at next login · ↑↓ move · Enter switch",
+  "failed": "Could not change %1",
+  "count": { "one": "%1 of %2 on", "other": "%1 of %2 on" }
+}
