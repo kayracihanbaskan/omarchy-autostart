@@ -3,6 +3,8 @@
 An Omarchy shell plugin for startup applications. It puts a bar icon that opens
 a searchable panel, where you switch each startup application on or off.
 
+![Autostart panel](preview.png)
+
 It lists two kinds of entries:
 
 - **XDG autostart entries** from `/etc/xdg/autostart` and `~/.config/autostart`,
