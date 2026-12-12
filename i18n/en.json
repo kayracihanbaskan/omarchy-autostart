@@ -7,5 +7,9 @@
   "hyprland": "Hyprland",
   "hint": "Takes effect at next login · ↑↓ move · Enter switch",
   "failed": "Could not change %1",
-  "count": { "one": "%1 of %2 on", "other": "%1 of %2 on" }
+  "count": {
+    "one": "%1 of %2 on",
+    "other": "%1 of %2 on"
+  },
+  "loadFailed": "Could not read startup applications"
 }

@@ -59,14 +59,25 @@ program that is already running.
 Lines that were already commented out, such as the examples in Omarchy's
 template, are not listed.
 
-Every file is written atomically. The plugin never touches `/usr/share/omarchy`
-or system files.
+Every file is written atomically. Just before the write, the plugin checks
+that the file still holds what it read. If an editor saved the file in between,
+the plugin starts again from the new content, so that edit is never lost.
+Writes from several bars (one per monitor) take turns through a lock. The
+plugin reads only regular files of at most 256 KiB, and the panel gives up on
+any helper run that takes longer than 5 seconds. It never touches
+`/usr/share/omarchy` or system files.
 
 ## Requirements and dependencies
 
 - Omarchy with the Quickshell-based `omarchy-shell`
 - `python3`, standard library only. There are no other dependencies, and the
   plugin makes no network requests.
+
+## Development
+
+```bash
+python3 -m unittest discover -s tests
+```
 
 ## Languages
 

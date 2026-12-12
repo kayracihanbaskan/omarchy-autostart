@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "kayra.autostart",
   "name": "Autostart",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "kayra",
   "license": "MIT",
   "description": "Search and switch startup applications on or off: XDG autostart entries and Hyprland autostart.lua lines.",

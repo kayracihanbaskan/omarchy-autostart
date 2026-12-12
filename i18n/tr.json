@@ -7,5 +7,8 @@
   "hyprland": "Hyprland",
   "hint": "Bir sonraki girişte geçerli · ↑↓ gez · Enter aç/kapa",
   "failed": "%1 değiştirilemedi",
-  "count": { "other": "%2 uygulamadan %1 açık" }
+  "count": {
+    "other": "%2 uygulamadan %1 açık"
+  },
+  "loadFailed": "Başlangıç uygulamaları okunamadı"
 }

@@ -20,6 +20,11 @@ Panel {
   implicitHeight: button.implicitHeight
 
   readonly property string helperPath: String(Qt.resolvedUrl("autostart.py")).replace(/^file:\/\//, "")
+  // Every helper run has a deadline, so a stuck read or a held lock can
+  // never leave the panel waiting: timeout ends it and onExited reports it.
+  readonly property var helperCommand: ["timeout", "-k", "1", "5", "python3", "-I", helperPath]
+  // More entries than any real system has; the rest are not shown.
+  readonly property int maxEntries: 1000
 
   property var entries: []
   property string query: ""
@@ -56,7 +61,7 @@ Panel {
   function reload() {
     if (listProc.running) return
     root.loading = true
-    listProc.command = ["python3", "-I", root.helperPath, "list"]
+    listProc.command = root.helperCommand.concat(["list"])
     listProc.running = true
   }
 
@@ -64,7 +69,7 @@ Panel {
     var parsed = []
     try { parsed = JSON.parse(text) } catch (e) { parsed = [] }
     if (!Array.isArray(parsed)) parsed = []
-    root.entries = parsed.filter(function(e) {
+    root.entries = parsed.slice(0, root.maxEntries).filter(function(e) {
       return e && typeof e.id === "string" && typeof e.name === "string"
     }).map(function(e) {
       return { id: e.id, source: e.source === "hypr" ? "hypr" : "xdg", name: e.name,
@@ -88,7 +93,7 @@ Panel {
     if (setProc.running || root.pending.length === 0) return
     var next = root.pending[0]
     setProc.current = next
-    setProc.command = ["python3", "-I", root.helperPath, "set", next.id, next.on ? "on" : "off"]
+    setProc.command = root.helperCommand.concat(["set", next.id, next.on ? "on" : "off"])
     setProc.running = true
   }
 
@@ -105,6 +110,7 @@ Panel {
     onExited: function(exitCode) {
       root.loading = false
       if (exitCode === 0) root.applyList(String(listOut.text || ""))
+      else root.errorText = strings.t("loadFailed")
     }
   }
 
